@@ -1,24 +1,24 @@
 // File with team details and who did which part of the code
-SECTION:       S05
+SECTION:       S15,S16
 
-ZIP_FILE:      CS213_A2_Part2_S05_ID1_ID2_ID3_ID4.zip
+ZIP_FILE:      A3_S15_S16_Part1_Aya_20250073_20250101_20250202_20250791.zip
 
-ID1:           20250001
-NAME1:         Full Name
-FILES1:        Memory.h, Memory.cpp
+ID1:           20250073
+NAME1:         Ahmed Wael
+FILES1:        Memory_XO.h, Memory_XO.cpp, main.cpp (Unified Menu)
 
-ID2:           20250002
-NAME2:         Full Name
-FILES2:        CPU.h, CPU.cpp
+ID2:           20250101
+NAME2:         Eyad Waleed
+FILES2:        Memory_XO.h, Memory_XO.cpp
 
-ID3:           20250003
-NAME3:         Full Name
-FILES3:        Machine.h, Machine.cpp
+ID3:           20250202
+NAME3:         Hamad Essam
+FILES3:        Obstacle_XO_Game.h, Obstacle_XO_Game.cpp
 
-ID4:           20250004
-NAME4:         Full Name
-FILES4:        A2-S05-IDs.cpp
+ID4:           20250791
+NAME4:         Youssef Mohamed Osman
+FILES4:        Obstacle_XO_Game.h, Obstacle_XO_Game.cpp
 
-GITHUB:        https://github.com/...
-VIDEO_DESIGN:  https://youtube.com/...
-VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
+GITHUB:        https://github.com/Ahmed900Wael/CS213-2026-Assignment3
+VIDEO_DESIGN:  N/A
+VIDEO_GUI:     N/A
