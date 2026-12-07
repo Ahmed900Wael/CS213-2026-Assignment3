@@ -1,5 +1,6 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
+#include "Obstacle_XO_Game.h"
 #include "Memory_XO.h"
 #include <iostream>
 
@@ -7,6 +8,16 @@ void play_xo()
 {
     auto ui = std::make_shared<XOConsoleUI>();
     auto board = std::make_shared<XOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_obstacle_xo()
+{
+    auto ui = std::make_shared<ObstacleXOConsoleUI>();
+    auto board = std::make_shared<ObstacleXOBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -32,6 +43,7 @@ int main()
                   << "==============================\n"
                   << "1. Classic X-O (3x3)\n"
                   << "2. Memory Tic-Tac-Toe (3x3)\n"
+                  << "3. Obstable Tic-Tac-Toe (6x6)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -50,6 +62,9 @@ int main()
         {
         case 1:
             play_xo();
+            break;
+        case 3:
+            play_obstacle_xo();
             break;
         case 2:
             play_memory_xo();
