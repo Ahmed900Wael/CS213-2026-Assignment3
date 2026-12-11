@@ -109,7 +109,7 @@ int XOMinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth, bool is_max
         return best_score;
     }
 }
- 
+
 std::optional<bgf::Move<char>> XOMinimaxPlayer::choose_move() {
     const bgf::Board<char>* board = this->get_board_ptr();
     if (!board) return std::nullopt;
