@@ -2,7 +2,10 @@
 #include "XO_Game.h"
 #include "Obstacle_XO_Game.h"
 #include "Memory_XO.h"
+#include "TicTacToe5x5.h"
 #include <iostream>
+#include <limits>
+#include <memory>
 
 void play_xo()
 {
@@ -34,6 +37,16 @@ void play_memory_xo()
     game.run();
 }
 
+void play_5x5_xo()
+{
+    auto ui = std::make_shared<TicTacToe5x5ConsoleUI>();
+    auto board = std::make_shared<TicTacToe5x5Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main()
 {
     while (true)
@@ -44,6 +57,7 @@ int main()
                   << "1. Classic X-O (3x3)\n"
                   << "2. Memory Tic-Tac-Toe (3x3)\n"
                   << "3. Obstable Tic-Tac-Toe (6x6)\n"
+                  << "4. 5x5 Tic-Tac-Toe (5x5)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -68,6 +82,9 @@ int main()
             break;
         case 2:
             play_memory_xo();
+            break;
+        case 4:
+            play_5x5_xo();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
