@@ -13,10 +13,10 @@ Per Assignment 3 rules, individual games are assigned strictly by ascending Stud
 
 | Student Name                                    | Student ID | Section | ID Rank        | Assigned Individual Games (Task 3)                            | Shared Group Games (Task 2)                                                                                                  |
 | :---------------------------------------------- | :--------- | :------ | :------------- | :------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------- |
-| **Ahmed Wael Mohamed** _(Lead / Git Architect)_ | `20250073` | S15     | 1st (Smallest) | **#1** SUS<br>**#2** Four-in-a-row                            | **#9** Numerical Tic-Tac-Toe<br>**#11** Infinity Tic-Tac-Toe<br>**#13** Memory Tic-Tac-Toe _(or team selection from #9–#13)_ |
-| **Eyad Waleed**                                 | `20250101` | S15     | 2nd            | **#3** 5x5 Tic-Tac-Toe<br>**#4** Word Tic-Tac-Toe (`dic.txt`) | Shared Group Implementation                                                                                                  |
-| **Hamad Essam**                                 | `20250202` | S16     | 3rd            | **#5** Misère Tic-Tac-Toe<br>**#6** Diamond Tic-Tac-Toe       | Shared Group Implementation                                                                                                  |
-| **Youssef Mohamed Osman**                       | `20250791` | S16     | 4th (Largest)  | **#7** 4x4 Tic-Tac-Toe<br>**#8** Pyramid Tic-Tac-Toe          | Shared Group Implementation                                                                                                  |
+| **Ahmed Wael Mohamed** _(Lead / Git Architect)_ | `20250073` | S15,S16     | 1st (Smallest) | **#1** SUS<br>**#2** Four-in-a-row                            | **#10** Obstacles Tic-Tac-Toe<br>**#12** Ultimate Tic-Tac-Toe<br>**#13** Memory Tic-Tac-Toe |
+| **Eyad Waleed**                                 | `20250101` | S15,S16     | 2nd            | **#3** 5x5 Tic-Tac-Toe<br>**#4** Word Tic-Tac-Toe (`dic.txt`) | **#10** Obstacles Tic-Tac-Toe<br>**#12** Ultimate Tic-Tac-Toe<br>**#13** Memory Tic-Tac-Toe |
+| **Hamad Essam**                                 | `20250202` | S15,S16     | 3rd            | **#5** Misère Tic-Tac-Toe<br>**#6** Diamond Tic-Tac-Toe       | **#10** Obstacles Tic-Tac-Toe<br>**#12** Ultimate Tic-Tac-Toe<br>**#13** Memory Tic-Tac-Toe |
+| **Youssef Mohamed Osman**                       | `20250791` | S15,S16     | 4th (Largest)  | **#7** 4x4 Tic-Tac-Toe<br>**#8** Pyramid Tic-Tac-Toe          | **#10** Obstacles Tic-Tac-Toe<br>**#12** Ultimate Tic-Tac-Toe<br>**#13** Memory Tic-Tac-Toe |
 
 ---
 
@@ -50,10 +50,10 @@ CS213-2026-Assignment3/
 ├── DiamondTicTacToe.h / .cpp   # Game #6 (Hamad)
 ├── TicTacToe4x4.h / .cpp       # Game #7 (Youssef)
 ├── PyramidTicTacToe.h / .cpp   # Game #8 (Youssef)
-├── GroupGame1.h / .cpp         # Group Game 1
-├── GroupGame2.h / .cpp         # Group Game 2
+├── Obstacle_XO_Game.h / .cpp         # Group Game 1
+├── Memory_XO.h / .cpp         # Group Game 2
 ├── GroupGame3.h / .cpp         # Group Game 3
 ├── README.md                   # Project overview and build guide
 ├── PLAN.md                     # Sprint timeline and task checklist
-└── team.txt                    # Official team metadata for submission
+└── TEAM.txt                    # Official team metadata for submission
 ```
