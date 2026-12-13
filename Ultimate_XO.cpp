@@ -68,24 +68,29 @@ bool UltimateBoard::update_board(const bgf::Move<char> &move)
                                                      ? std::make_shared<bgf::Player<char>>(s2, secondPlayer->get_symbol(), type2)
                                                      : std::make_shared<bgf::RandomPlayer<char>>(s2, secondPlayer->get_symbol());
     auto miniPlayers = std::array<std::shared_ptr<bgf::Player<char>>, 2>{player1, player2};
-    auto miniUI = std::make_shared<XOConsoleUI>();
+    auto miniUI = std::make_shared<MiniXOConsoleUI>(y, x);
     auto miniBoard = std::make_shared<XOBoard>();
 
     bgf::GameEngine<char> game(miniBoard, miniPlayers, miniUI);
     game.run();
-
+    std::cout << "\033[1A\033[2K\r";
+    std::cout << "mini board (" << miniUI->get_board_row() << ", " << miniUI->get_board_column() << ") result is: ";
     if (miniBoard->is_win(*firstPlayer))
     {
         board[y][x] = firstPlayer->get_symbol();
+        std::cout << firstPlayer->get_name() << "(" << firstPlayer->get_symbol() << ")" << " Wins!";
     }
     else if (miniBoard->is_win(*secondPlayer))
     {
         board[y][x] = secondPlayer->get_symbol();
+        std::cout << secondPlayer->get_name() << "(" << secondPlayer->get_symbol() << ")" << " Wins!";
     }
     else
     {
         board[y][x] = 'd';
+        std::cout << "Draw!";
     }
+    std::cout << "\n";
 
     n_moves++;
     return true;
@@ -123,3 +128,53 @@ bool UltimateBoard::is_draw(const bgf::Player<char> &player) const
 {
     return n_moves == 9 && !is_win(player);
 }
+
+// ==================== MiniXOConsoleUI ===============
+
+MiniXOConsoleUI::MiniXOConsoleUI(int row, int column) : board_row(row), board_column(column), bgf::ConsoleUI<char>(3) {}
+
+std::optional<bgf::Move<char>> MiniXOConsoleUI::get_human_move(const bgf::Player<char> &player)
+{
+    int x, y;
+    std::cout << "\n"
+              << "mini board (" << board_row << ", " << board_column << ")";
+    std::cout << "\n"
+              << player.get_name() << " (" << player.get_symbol()
+              << "), enter x and y (0 to 2): ";
+
+    while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2)
+    {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Invalid input. Please enter two numbers between 0 and 2: ";
+    }
+
+    return bgf::Move<char>(x, y, player.get_symbol());
+}
+
+std::array<std::shared_ptr<bgf::Player<char>>, 2> MiniXOConsoleUI::setup_players()
+{
+    auto create_player = [this](const std::string &label, char symbol) -> std::shared_ptr<bgf::Player<char>>
+    {
+        std::string name = prompt_player_name(label);
+        bgf::PlayerType type = prompt_player_type(label);
+
+        switch (type)
+        {
+        case bgf::PlayerType::RANDOM:
+            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        case bgf::PlayerType::AI:
+            return std::make_shared<XOMinimaxPlayer>(name, symbol);
+        case bgf::PlayerType::HUMAN:
+        default:
+            return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+        }
+    };
+
+    return {
+        create_player("Player X", 'X'),
+        create_player("Player O", 'O')};
+}
+
+int MiniXOConsoleUI::get_board_row() { return board_row; };
+int MiniXOConsoleUI::get_board_column() { return board_column; };

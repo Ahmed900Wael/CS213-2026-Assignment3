@@ -25,3 +25,16 @@ public:
     std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char> &player) override;
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
 };
+
+class MiniXOConsoleUI : public bgf::ConsoleUI<char>
+{
+    int board_row;
+    int board_column;
+
+public:
+    MiniXOConsoleUI(int row, int column);
+    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char> &player) override;
+    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
+    int get_board_row();
+    int get_board_column();
+};
