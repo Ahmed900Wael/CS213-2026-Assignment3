@@ -8,10 +8,10 @@
 // #include "FourInARow_Game.h"   // #2  - Ahmed Wael (20250073)
 // #include "FiveByFive_XO.h"     // #3  - Eyad Waleed (20250101)
 // #include "Word_XO.h"           // #4  - Eyad Waleed (20250101)
-// #include "Misere_XO.h"  // #5  - Hamad Essam (20250202)
-// #include "Diamond_XO.h" // #6  - Hamad Essam (20250202)
-// #include "FourByFour_XO.h"     // #7  - Youssef Mohamed Osman (20250791)
-#include "Pyramid_XO.h" // #8  - Youssef Mohamed Osman (20250791)
+#include "Misere_XO.h"            // #5  - Hamad Essam (20250202)
+#include "Diamond_XO.h"           // #6  - Hamad Essam (20250202)
+#include "FourByFour_XO.h"        // #7  - Youssef Mohamed Osman (20250791)
+#include "Pyramid_XO.h"           // #8  - Youssef Mohamed Osman (20250791)
 // #include "Ultimate_XO.h"       // #12 - Group Game 3 (All Members)
 
 #include <iostream>
@@ -59,13 +59,23 @@ void play_word_xo()
 // #5 Misere Tic-Tac-Toe (Hamad Essam)
 void play_misere_xo()
 {
-    std::cout << "\n[Coming Soon] #5 Misere Tic-Tac-Toe is under development.\n";
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto board = std::make_shared<MisereBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
 
 // #6 Diamond Tic-Tac-Toe (Hamad Essam)
 void play_diamond_xo()
 {
-    std::cout << "\n[Coming Soon] #6 Diamond Tic-Tac-Toe is under development.\n";
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto board = std::make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
 
 // #7 4x4 Moving Tic-Tac-Toe (Youssef Mohamed Osman)
