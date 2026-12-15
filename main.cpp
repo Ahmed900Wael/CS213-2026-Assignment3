@@ -7,7 +7,7 @@
 // #include "SUS_Game.h"          // #1  - Ahmed Wael (20250073)
 // #include "FourInARow_Game.h"   // #2  - Ahmed Wael (20250073)
 // #include "FiveByFive_XO.h"     // #3  - Eyad Waleed (20250101)
-// #include "Word_XO.h"           // #4  - Eyad Waleed (20250101)
+#include "Word_XO.h"           // #4  - Eyad Waleed (20250101)
 #include "Misere_XO.h"            // #5  - Hamad Essam (20250202)
 #include "Diamond_XO.h"           // #6  - Hamad Essam (20250202)
 #include "FourByFour_XO.h"        // #7  - Youssef Mohamed Osman (20250791)
@@ -52,8 +52,12 @@ void play_5x5_xo()
 // #4 Word Tic-Tac-Toe (Eyad Waleed)
 void play_word_xo()
 {
-    // TODO: Instantiate WordXOConsoleUI, WordXOBoard, and run bgf::GameEngine<char>
-    std::cout << "\n[Coming Soon] #4 Word Tic-Tac-Toe is under development.\n";
+    auto ui = std::make_shared<WordTicTacToeConsoleUI>();
+    auto board = std::make_shared<WordTicTacToeBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
 
 // #5 Misere Tic-Tac-Toe (Hamad Essam)
