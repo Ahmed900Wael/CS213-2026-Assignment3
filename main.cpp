@@ -200,6 +200,9 @@ int main()
         case 12:
             play_memory_xo();
             break;
+        case 4:
+            play_ultimate_xo();
+            break;
         case 3:
             play_obstacle_xo();
             break;
