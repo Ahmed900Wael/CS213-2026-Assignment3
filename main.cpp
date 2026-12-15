@@ -200,6 +200,12 @@ int main()
         case 12:
             play_memory_xo();
             break;
+        case 3:
+            play_obstacle_xo();
+            break;
+        case 2:
+            play_memory_xo();
+            break;
         default:
             std::cout << "Invalid choice. Please select an option from 0 to 12.\n";
             break;
