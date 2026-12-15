@@ -1,4 +1,4 @@
-#include "TicTacToe5x5.h"
+#include "FiveByFive_XO.h"
 #include <algorithm>
 #include <cmath>
 #include <iostream>
