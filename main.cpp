@@ -1,21 +1,25 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
-// #include "Memory_XO.h"
-// #include "Obstacle_XO_Game.h"
+
+#include "Memory_XO.h"
+#include "Obstacle_XO_Game.h"
 
 // #include "SUS_Game.h"          // #1  - Ahmed Wael (20250073)
 // #include "FourInARow_Game.h"   // #2  - Ahmed Wael (20250073)
-#include "FiveByFive_XO.h"     // #3  - Eyad Waleed (20250101)
-#include "Word_XO.h"           // #4  - Eyad Waleed (20250101)
-#include "Misere_XO.h"            // #5  - Hamad Essam (20250202)
-#include "Diamond_XO.h"           // #6  - Hamad Essam (20250202)
-#include "FourByFour_XO.h"        // #7  - Youssef Mohamed Osman (20250791)
-#include "Pyramid_XO.h"           // #8  - Youssef Mohamed Osman (20250791)
+#include "FiveByFive_XO.h" // #3  - Eyad Waleed (20250101)
+#include "Word_XO.h"       // #4  - Eyad Waleed (20250101)
+#include "Misere_XO.h"     // #5  - Hamad Essam (20250202)
+#include "Diamond_XO.h"    // #6  - Hamad Essam (20250202)
+#include "FourByFour_XO.h" // #7  - Youssef Mohamed Osman (20250791)
+#include "Pyramid_XO.h"    // #8  - Youssef Mohamed Osman (20250791)
 // #include "Ultimate_XO.h"       // #12 - Group Game 3 (All Members)
 
 #include <iostream>
 #include <limits>
 #include <memory>
+
+using namespace std;
+using namespace bgf;
 
 void play_classic_xo()
 {
@@ -88,8 +92,12 @@ void play_diamond_xo()
 // #7 4x4 Moving Tic-Tac-Toe (Youssef Mohamed Osman)
 void play_4x4_xo()
 {
-    // TODO: Instantiate FourByFourConsoleUI, FourByFourBoard, and run bgf::GameEngine<char>
-    std::cout << "\n[Coming Soon] #7 4x4 Moving Tic-Tac-Toe is under development.\n";
+    auto ui = std::make_shared<_4x4_ConsoleUI>();
+    auto board = std::make_shared<_4x4_Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
 
 // #8 Pyramid Tic-Tac-Toe (Youssef Mohamed Osman)
@@ -110,8 +118,12 @@ void play_pyramid_xo()
 // #10 Obstacles Tic-Tac-Toe (Hamad & Youssef)
 void play_obstacles_xo()
 {
-    // TODO: Wire ObstacleConsoleUI and ObstacleBoard from Obstacle_XO_Game.h
-    std::cout << "\n[Coming Soon] #10 Obstacles Tic-Tac-Toe launcher.\n";
+    auto ui = std::make_shared<ObstacleXOConsoleUI>();
+    auto board = std::make_shared<ObstacleXOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
 
 // #12 Ultimate Tic-Tac-Toe (All Members)
@@ -124,7 +136,12 @@ void play_ultimate_xo()
 // #13 Memory Tic-Tac-Toe (Ahmed & Eyad)
 void play_memory_xo()
 {
-    std::cout << "\n[Coming Soon] #13 Memory Tic-Tac-Toe is under development.\n";
+    auto ui = std::make_shared<MemoryConsole>();
+    auto board = std::make_shared<Memory_board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
 
 void display_menu()
