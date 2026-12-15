@@ -1,5 +1,6 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
+
 // #include "Memory_XO.h"
 // #include "Obstacle_XO_Game.h"
 
@@ -7,10 +8,10 @@
 // #include "FourInARow_Game.h"   // #2  - Ahmed Wael (20250073)
 // #include "FiveByFive_XO.h"     // #3  - Eyad Waleed (20250101)
 // #include "Word_XO.h"           // #4  - Eyad Waleed (20250101)
-#include "Misere_XO.h"  // #5  - Hamad Essam (20250202)
-#include "Diamond_XO.h" // #6  - Hamad Essam (20250202)
-// #include "FourByFour_XO.h"     // #7  - Youssef Mohamed Osman (20250791)
-// #include "Pyramid_XO.h"        // #8  - Youssef Mohamed Osman (20250791)
+#include "Misere_XO.h"            // #5  - Hamad Essam (20250202)
+#include "Diamond_XO.h"           // #6  - Hamad Essam (20250202)
+#include "FourByFour_XO.h"        // #7  - Youssef Mohamed Osman (20250791)
+#include "Pyramid_XO.h"           // #8  - Youssef Mohamed Osman (20250791)
 // #include "Ultimate_XO.h"       // #12 - Group Game 3 (All Members)
 
 #include <iostream>
@@ -87,8 +88,12 @@ void play_4x4_xo()
 // #8 Pyramid Tic-Tac-Toe (Youssef Mohamed Osman)
 void play_pyramid_xo()
 {
-    // TODO: Instantiate PyramidConsoleUI, PyramidBoard, and run bgf::GameEngine<char>
-    std::cout << "\n[Coming Soon] #8 Pyramid Tic-Tac-Toe is under development.\n";
+    auto ui = std::make_shared<pyramidConsoleUI>();
+    auto board = std::make_shared<pyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
 
 // ============================================================================
@@ -198,12 +203,6 @@ int main()
             play_ultimate_xo();
             break;
         case 12:
-            play_memory_xo();
-            break;
-        case 3:
-            play_obstacle_xo();
-            break;
-        case 2:
             play_memory_xo();
             break;
         default:
