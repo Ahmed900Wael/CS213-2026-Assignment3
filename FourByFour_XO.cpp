@@ -1,22 +1,23 @@
-#include "4x4_Tic-Tac-Toe.h"
+#include "FourByFour_XO.h"
 #include <algorithm>
 #include <iostream>
 #include <limits>
 
-
-
 // ==================== XOBoard ====================
 
 _4x4_Board::_4x4_Board()
-    : bgf::Board<char>(4, 4, BLANK) {
+    : bgf::Board<char>(4, 4, BLANK)
+{
 }
 
-bool _4x4_Board::update_board(const bgf::Move<char>& move) {
+bool _4x4_Board::update_board(const bgf::Move<char> &move)
+{
     int x = move.get_x();
     int y = move.get_y();
     char sym = move.get_symbol();
 
-    if (!in_bounds(x, y) || board[x][y] != BLANK) {
+    if (!in_bounds(x, y) || board[x][y] != BLANK)
+    {
         return false;
     }
 
@@ -25,11 +26,13 @@ bool _4x4_Board::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-bool _4x4_Board::undo_move(const bgf::Move<char>& move) {
+bool _4x4_Board::undo_move(const bgf::Move<char> &move)
+{
     int x = move.get_x();
     int y = move.get_y();
 
-    if (!in_bounds(x, y) || board[x][y] == BLANK) {
+    if (!in_bounds(x, y) || board[x][y] == BLANK)
+    {
         return false;
     }
 
@@ -38,33 +41,45 @@ bool _4x4_Board::undo_move(const bgf::Move<char>& move) {
     return true;
 }
 
-bool _4x4_Board::is_win(const bgf::Player<char>& player) const {
+bool _4x4_Board::is_win(const bgf::Player<char> &player) const
+{
     char s = player.get_symbol();
-    for (int i=0;i<2;i++) {
-        for (int j=0;j<4;j++) {
-            if  ((board[i][j] == s && board[i+1][j] == s && board[i+2][j] == s)) {
+    for (int i = 0; i < 2; i++)
+    {
+        for (int j = 0; j < 4; j++)
+        {
+            if ((board[i][j] == s && board[i + 1][j] == s && board[i + 2][j] == s))
+            {
                 return true;
             }
         }
     }
-    for (int i=0;i<4;i++) {
-        for (int j=0;j<2;j++) {
-            if  ((board[i][j] == s && board[i][j+1] == s && board[i][j+2] == s)) {
+    for (int i = 0; i < 4; i++)
+    {
+        for (int j = 0; j < 2; j++)
+        {
+            if ((board[i][j] == s && board[i][j + 1] == s && board[i][j + 2] == s))
+            {
                 return true;
             }
         }
     }
-    for (int i=0;i<2;i++) {
-        for (int j=0;j<2;j++) {
-            if ((board[i][j] == s && board[i+1][j+1] == s && board[i+2][j+2] == s)){
+    for (int i = 0; i < 2; i++)
+    {
+        for (int j = 0; j < 2; j++)
+        {
+            if ((board[i][j] == s && board[i + 1][j + 1] == s && board[i + 2][j + 2] == s))
+            {
                 return true;
-
             }
         }
     }
-    for (int i=3;i>1;i--) {
-        for (int j=0;j<2;j++) {
-            if ( (board[i-2][j+2] == s && board[i-1][j+1] == s && board[i][j] == s)) {
+    for (int i = 3; i > 1; i--)
+    {
+        for (int j = 0; j < 2; j++)
+        {
+            if ((board[i - 2][j + 2] == s && board[i - 1][j + 1] == s && board[i][j] == s))
+            {
                 return true;
             }
         }
@@ -72,21 +87,27 @@ bool _4x4_Board::is_win(const bgf::Player<char>& player) const {
     return false;
 }
 
-bool _4x4_Board::is_draw(const bgf::Player<char>& player) const {
+bool _4x4_Board::is_draw(const bgf::Player<char> &player) const
+{
     return n_moves == 16 && !is_win(player);
 }
 
-std::unique_ptr<bgf::Board<char>> _4x4_Board::clone() const {
+std::unique_ptr<bgf::Board<char>> _4x4_Board::clone() const
+{
     return std::make_unique<_4x4_Board>(*this);
 }
 
-std::vector<bgf::Move<char>> _4x4_Board::get_valid_moves(char symbol) const {
+std::vector<bgf::Move<char>> _4x4_Board::get_valid_moves(char symbol) const
+{
     std::vector<bgf::Move<char>> moves;
     moves.reserve(16 - n_moves);
 
-    for (int i = 0; i < rows; ++i) {
-        for (int j = 0; j < columns; ++j) {
-            if (board[i][j] == BLANK) {
+    for (int i = 0; i < rows; ++i)
+    {
+        for (int j = 0; j < columns; ++j)
+        {
+            if (board[i][j] == BLANK)
+            {
                 moves.emplace_back(i, j, symbol);
             }
         }
@@ -97,34 +118,45 @@ std::vector<bgf::Move<char>> _4x4_Board::get_valid_moves(char symbol) const {
 // ==================== XOMinimaxPlayer ====================
 //
 _4x4_MinimaxPlayer::_4x4_MinimaxPlayer(std::string name, char symbol)
-    : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {
+    : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI)
+{
 }
 
-char _4x4_MinimaxPlayer::opponent_symbol() const {
+char _4x4_MinimaxPlayer::opponent_symbol() const
+{
     return (this->symbol == 'X') ? 'O' : 'X';
 }
 
-int _4x4_MinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const {
+int _4x4_MinimaxPlayer::minimax(bgf::Board<char> &sim_board, int depth, bool is_maximizing) const
+{
     bgf::Player<char> self_probe(this->name, this->symbol, bgf::PlayerType::AI);
     bgf::Player<char> opp_probe("Opponent", opponent_symbol(), bgf::PlayerType::HUMAN);
-    if (sim_board.is_win(self_probe)) return 20 - depth;
-    if (sim_board.is_win(opp_probe)) return depth - 20;
-    if (sim_board.is_draw(self_probe)) return 0;
-    if (depth >=4) {
+    if (sim_board.is_win(self_probe))
+        return 20 - depth;
+    if (sim_board.is_win(opp_probe))
+        return depth - 20;
+    if (sim_board.is_draw(self_probe))
+        return 0;
+    if (depth >= 4)
+    {
         return 0;
     }
-    if (is_maximizing) {
+    if (is_maximizing)
+    {
         int best_score = std::numeric_limits<int>::min();
-        for (const auto& move : sim_board.get_valid_moves(this->symbol)) {
+        for (const auto &move : sim_board.get_valid_moves(this->symbol))
+        {
             sim_board.update_board(move);
             best_score = std::max(best_score, minimax(sim_board, depth + 1, false));
             sim_board.undo_move(move);
         }
         return best_score;
     }
-    else {
+    else
+    {
         int best_score = std::numeric_limits<int>::max();
-        for (const auto& move : sim_board.get_valid_moves(opponent_symbol())) {
+        for (const auto &move : sim_board.get_valid_moves(opponent_symbol()))
+        {
             sim_board.update_board(move);
             best_score = std::min(best_score, minimax(sim_board, depth + 1, true));
             sim_board.undo_move(move);
@@ -133,25 +165,31 @@ int _4x4_MinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth, bool is_
     }
 }
 
-std::optional<bgf::Move<char>> _4x4_MinimaxPlayer::choose_move() {
-    const bgf::Board<char>* board = this->get_board_ptr();
-    if (!board) return std::nullopt;
+std::optional<bgf::Move<char>> _4x4_MinimaxPlayer::choose_move()
+{
+    const bgf::Board<char> *board = this->get_board_ptr();
+    if (!board)
+        return std::nullopt;
 
     std::unique_ptr<bgf::Board<char>> sim_board = board->clone();
-    if (!sim_board) return std::nullopt;
+    if (!sim_board)
+        return std::nullopt;
 
     std::vector<bgf::Move<char>> candidates = sim_board->get_valid_moves(this->symbol);
-    if (candidates.empty()) return std::nullopt;
+    if (candidates.empty())
+        return std::nullopt;
 
     int best_score = std::numeric_limits<int>::min();
     std::optional<bgf::Move<char>> best_move = std::nullopt;
 
-    for (const auto& move : candidates) {
+    for (const auto &move : candidates)
+    {
         sim_board->update_board(move);
         int score = minimax(*sim_board, 0, false);
         sim_board->undo_move(move);
 
-        if (score > best_score) {
+        if (score > best_score)
+        {
             best_score = score;
             best_move = move;
         }
@@ -162,16 +200,20 @@ std::optional<bgf::Move<char>> _4x4_MinimaxPlayer::choose_move() {
 
 // // ==================== XOConsoleUI ====================
 //
- _4x4_ConsoleUI::_4x4_ConsoleUI()
-     : bgf::ConsoleUI<char>(3) {
- }
+_4x4_ConsoleUI::_4x4_ConsoleUI()
+    : bgf::ConsoleUI<char>(3)
+{
+}
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2> _4x4_ConsoleUI::setup_players() {
-    auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
+std::array<std::shared_ptr<bgf::Player<char>>, 2> _4x4_ConsoleUI::setup_players()
+{
+    auto create_player = [this](const std::string &label, char symbol) -> std::shared_ptr<bgf::Player<char>>
+    {
         std::string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
 
-        switch (type) {
+        switch (type)
+        {
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
         case bgf::PlayerType::AI:
@@ -180,20 +222,22 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> _4x4_ConsoleUI::setup_players(
         default:
             return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
         }
-        };
+    };
 
     return {
         create_player("Player X", 'X'),
-        create_player("Player O", 'O')
-    };
+        create_player("Player O", 'O')};
 }
 
-std::optional<bgf::Move<char>> _4x4_ConsoleUI::get_human_move(const bgf::Player<char>& player) {
+std::optional<bgf::Move<char>> _4x4_ConsoleUI::get_human_move(const bgf::Player<char> &player)
+{
     int x, y;
-    std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
-        << "), enter x and y (0 to 3): ";
+    std::cout << "\n"
+              << player.get_name() << " (" << player.get_symbol()
+              << "), enter x and y (0 to 3): ";
 
-    while (!(std::cin >> x >> y) || x < 0 || x > 3 || y < 0 || y > 3) {
+    while (!(std::cin >> x >> y) || x < 0 || x > 3 || y < 0 || y > 3)
+    {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << "Invalid input. Please enter two numbers between 0 and 3: ";
