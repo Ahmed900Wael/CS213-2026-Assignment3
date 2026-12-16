@@ -131,7 +131,8 @@ bool UltimateBoard::is_draw(const bgf::Player<char> &player) const
 
 // ==================== MiniXOConsoleUI ===============
 
-MiniXOConsoleUI::MiniXOConsoleUI(int row, int column) : board_row(row), board_column(column), bgf::ConsoleUI<char>(3) {}
+MiniXOConsoleUI::MiniXOConsoleUI(int row, int column)
+    : bgf::ConsoleUI<char>(3), board_row(row), board_column(column) {}
 
 std::optional<bgf::Move<char>> MiniXOConsoleUI::get_human_move(const bgf::Player<char> &player)
 {

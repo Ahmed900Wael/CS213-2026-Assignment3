@@ -1,8 +1,8 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
 
-// #include "SUS_Game.h"          // #1  - Ahmed Wael (20250073)
-// #include "FourInARow_Game.h"   // #2  - Ahmed Wael (20250073)
+#include "SUS_Game.h"         // #1  - Ahmed Wael (20250073)
+#include "FourInARow.h"       // #2  - Ahmed Wael (20250073)
 #include "FiveByFive_XO.h"    // #3  - Eyad Waleed (20250101)
 #include "Word_XO.h"          // #4  - Eyad Waleed (20250101)
 #include "Misere_XO.h"        // #5  - Hamad Essam (20250202)
@@ -33,15 +33,23 @@ void play_classic_xo()
 // #1 SUS (Ahmed Wael)
 void play_sus()
 {
-    // TODO: Instantiate SUSConsoleUI, SUSBoard, and run bgf::GameEngine<char>
-    std::cout << "\n[Coming Soon] #1 SUS is under development.\n";
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
 
 // #2 Four-in-a-row (Ahmed Wael)
 void play_four_in_a_row()
 {
-    // TODO: Instantiate FourInARowConsoleUI, FourInARowBoard, and run bgf::GameEngine<char>
-    std::cout << "\n[Coming Soon] #2 Four-in-a-row is under development.\n";
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
 
 // #3 5x5 Tic-Tac-Toe (Eyad Waleed)
