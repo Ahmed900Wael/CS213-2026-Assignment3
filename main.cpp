@@ -138,7 +138,7 @@ void play_ultimate_xo()
 {
     auto ui = std::make_shared<UltimateConsoleUI>(3);
     auto players = ui->setup_players();
-    auto board = std::make_shared<UltimateBoard>(9, 9, players);
+    auto board = std::make_shared<UltimateBoard>(3, 3, players);
 
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
